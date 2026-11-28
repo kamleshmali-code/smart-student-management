@@ -26,7 +26,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
 @RestController
-@RequestMapping("api/")
+@RequestMapping("studentapi/")
 @Tag(name = "User Management", description = "Endpoints for managing users")
 public class StudentController {
 
