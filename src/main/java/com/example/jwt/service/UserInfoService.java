@@ -16,32 +16,39 @@ import java.util.Optional;
 @Service
 public class UserInfoService implements UserDetailsService {
 
-    private final UserInfoRepository repository;
-    private final PasswordEncoder encoder;
+	private final UserInfoRepository repository;
+	private final PasswordEncoder encoder;
 
-    @Autowired
-    public UserInfoService(UserInfoRepository repository, PasswordEncoder encoder) {
-        this.repository = repository;
-        this.encoder = encoder;
-    }
+	@Autowired
+	public UserInfoService(UserInfoRepository repository, PasswordEncoder encoder) {
+		this.repository = repository;
+		this.encoder = encoder;
+	}
 
-    @Override
-public UserDetails loadUserByUsername(String username)
-        throws UsernameNotFoundException {
+	@Override
+	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
 
-    UserInfo user = repository.findByEmail(username)
-            .orElseThrow(() ->
-                    new UsernameNotFoundException(
-                            "User not found with email: " + username));
+		UserInfo user = repository.findByEmail(username)
+				.orElseThrow(() -> new UsernameNotFoundException("User not found with email: " + username));
 
-    return new UserInfoDetails(user);
-}
+		return new UserInfoDetails(user);
+	}
 
-    // Add any additional methods for registering or managing users
-    public String addUser(UserInfo userInfo) {
-        // Encrypt password before saving
-        userInfo.setPassword(encoder.encode(userInfo.getPassword())); 
-        repository.save(userInfo);
-        return "User added successfully!";
-    }
+	public String addUser(UserInfo userInfo) {
+
+		// 1. Check email
+		if (repository.findByEmail(userInfo.getEmail()).isPresent()) {
+			return "Email already registered!";
+		}
+
+		// 2. Encrypt password using BCrypt
+		userInfo.setPassword(encoder.encode(userInfo.getPassword()));
+
+		// 3. Save user in database
+		repository.save(userInfo);
+
+		// 4. Return success message
+		return "User added successfully!";
+	}
+
 }

@@ -1,35 +1,40 @@
 package com.example.jwt.service;
 
+import java.util.Collection;
+import java.util.List;
+import java.util.stream.Collectors;
 
-import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import com.example.jwt.entity.UserInfo;
 
-import java.util.Collection;
-import java.util.List;
-import java.util.stream.Collectors;
-
 public class UserInfoDetails implements UserDetails {
 
-    private String username; // Changed from 'name' to 'email' for clarity
+    private String username;
     private String password;
     private List<GrantedAuthority> authorities;
 
     public UserInfoDetails(UserInfo userInfo) {
-        this.username = userInfo.getEmail(); // Use email as username
+
+        this.username = userInfo.getEmail();
         this.password = userInfo.getPassword();
+
         this.authorities = List.of(userInfo.getRoles().split(","))
                 .stream()
-                .map(SimpleGrantedAuthority::new)
+                .map(role -> (GrantedAuthority) new SimpleGrantedAuthority(role))
                 .collect(Collectors.toList());
     }
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return authorities;
+    }
+
+    @Override
+    public String getPassword() {
+        return password;
     }
 
     @Override
@@ -56,10 +61,4 @@ public class UserInfoDetails implements UserDetails {
     public boolean isEnabled() {
         return true;
     }
-
-	@Override
-	public @Nullable String getPassword() {
-		// TODO Auto-generated method stub
-		return null;
-	}
 }
