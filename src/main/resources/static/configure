@@ -1,0 +1,76 @@
+Spring Web
+Spring Security
+MySQL Driver
+Spring Data JPA
+Lombok
+
+<dependency>
+    <groupId>io.jsonwebtoken</groupId>
+    <artifactId>jjwt-api</artifactId>
+    <version>0.11.5</version>
+</dependency>
+<dependency>
+    <groupId>io.jsonwebtoken</groupId>
+    <artifactId>jjwt-impl</artifactId>
+    <version>0.11.5</version>
+</dependency>
+<dependency>
+    <groupId>io.jsonwebtoken</groupId>
+    <artifactId>jjwt-jackson</artifactId>
+    <version>0.11.5</version>
+</dependency>
+
+		<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt-api</artifactId>
+			<version>0.11.5</version>
+		</dependency>
+
+		<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt-impl</artifactId>
+			<version>0.11.5</version>
+			<scope>runtime</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt-jackson</artifactId>
+			<version>0.11.5</version>
+			<scope>runtime</scope>
+		</dependency>
+	
+
+create database university
+
+http://localhost:8080/auth/welcome
+
+http://localhost:8080/auth/addNewUser
+{
+    "name":"rahul",
+    "password":"123",
+    "email":"rahul@gmail.com",
+    "roles":"ROLE_USER"
+}
+
+http://localhost:8080/auth/generateToken
+{
+    "name":"rahul",
+    "password":"123"
+}
+
+
+http://localhost:8080/auth/user/userProfile
+
+
+Spring Boot 4.2.0
+
+Configuration	Your version
+Spring Boot		4.2.0
+Java			25
+Spring Security	Managed by Spring Boot 4.2.0
+JWT				JJWT 0.11.5
+Database		MySQL
+ORM				Spring Data JPA
+
+
