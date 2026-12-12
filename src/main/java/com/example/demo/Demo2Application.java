@@ -22,22 +22,16 @@ public class Demo2Application {
 	        PasswordEncoder encoder) {
 
 	    return args -> {
-
 	        if (!repository.existsByUsername("admin")) {
-
 	            AppUser admin = new AppUser();
-
 	            admin.setUsername("admin");
-	            admin.setPassword(
-	                encoder.encode("admin123")
-	            );
+	            admin.setPassword(encoder.encode("admin123"));
 	            admin.setRole("ADMIN");
 
 	            repository.save(admin);
-
-	            System.out.println("Admin Created!");
 	        }
 	    };
 	}
+	
 
 }

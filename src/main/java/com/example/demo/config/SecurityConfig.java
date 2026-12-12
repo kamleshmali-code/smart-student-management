@@ -18,18 +18,17 @@ public class SecurityConfig {
 
 	        .authorizeHttpRequests(auth -> auth
 
-	            .requestMatchers("/public/**").permitAll()
+	        	    .requestMatchers("/public/**").permitAll()
 
-	            .requestMatchers("/api/admin/**")
-	                .hasRole("ADMIN")
+	        	    .requestMatchers("/api/admin/**")
+	        	        .hasRole("ADMIN")
 
-	            .requestMatchers("/api/students/**")
-	                .hasAnyRole("ADMIN", "USER")
-	                
-	             .requestMatchers("/api/auth/login").authenticated()
+	        	    .requestMatchers("/studentapi/**").permitAll()
 
-	            .anyRequest().authenticated()
-	        )
+	        	    .requestMatchers("/api/auth/login").permitAll()
+
+	        	    .anyRequest().authenticated()
+	        	)
 
 	        .httpBasic(basic -> {});
 
