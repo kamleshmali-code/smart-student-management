@@ -44,6 +44,9 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 			throws ServletException, IOException {
 
 		String authHeader = request.getHeader("Authorization");
+		 System.out.println("JWT FILTER EXECUTED");
+		    System.out.println("Authorization Header: " + 
+		            (authHeader == null ? "MISSING" : "Bearer token received"));
 
 		if (authHeader == null || !authHeader.startsWith("Bearer ")) {
 			filterChain.doFilter(request, response);
@@ -55,11 +58,13 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 		try {
 
 			String username = jwtService.extractUsername(token);
+	        System.out.println("Username from JWT: " + username);
 
 			if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
 
 				UserDetails userDetails = userDetailsService.loadUserByUsername(username);
-
+				 System.out.println("User authorities: " +
+		                    userDetails.getAuthorities());
 				if (jwtService.validateToken(token, userDetails)) {
 
 					UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(userDetails,
@@ -68,6 +73,8 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 					authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 
 					SecurityContextHolder.getContext().setAuthentication(authToken);
+	                System.out.println("JWT AUTHENTICATION SUCCESSFUL");
+
 				}
 			}
 

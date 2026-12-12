@@ -55,12 +55,23 @@ http://localhost:8080/auth/addNewUser
 
 http://localhost:8080/auth/generateToken
 {
-    "name":"rahul",
-    "password":"123"
+    "username": "raju@gmail.com",
+    "password": "12345"
 }
 
 
 http://localhost:8080/auth/user/userProfile
+
+Select -> JWT bearer token
+
+eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhbWl0QGdtYWlsLmNvbSIsImlhdCI6MTc5NzA1MDk0NywiZXhwIjoxNzk3MDUyNzQ3fQ.HhNp5X_CUWSA08LNBdATN5g6flh_9krT_iLNu9HXVG8
+
+
+
+http://localhost:8082/auth/admin/adminProfile
+Select -> JWT bearer token
+
+admin/adminProfile
 
 
 Spring Boot 4.2.0
