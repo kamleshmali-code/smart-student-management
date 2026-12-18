@@ -1,0 +1,58 @@
+What is Stream API?
+The Stream API is a feature of Java that allows developers to process collections of objects 
+using operations such as filtering, sorting, mapping, and reducing.
+
+
+Without Stream API:
+List<Integer> numbers = Arrays.asList(10, 20, 30, 40);
+
+for (Integer n : numbers) {
+    if (n > 20) {
+        System.out.println(n);
+    }
+}
+
+With Stream API:
+List<Integer> numbers = Arrays.asList(10, 20, 30, 40);
+
+numbers.stream()
+       .filter(n -> n > 20)
+       .forEach(System.out::println);
+       
+Stream API Methods :
+A. Intermediate Operations
+Intermediate operations return another Stream. They are generally executed when a terminal operation is called.
+Method	Description
+filter()	Filters elements based on condition
+map()		Transforms elements
+sorted()	Sorts elements
+distinct()	Removes duplicates
+limit()		Limits the number of elements
+skip()		Skips elements
+peek()		Performs an action while elements pass through
+
+B. Terminal Operations =>
+Terminal operations produce the final result or output.
+
+Method	Description
+forEach()	Iterates through elements
+collect()	Collects results into a collection
+count()		Counts elements
+reduce()	Combines elements into one result
+min()		Finds minimum value
+max()		Finds maximum value
+anyMatch()	Checks whether any element matches
+allMatch()	Checks whether all elements match
+noneMatch()	Checks whether no element matches
+findFirst()	Returns the first element
+findAny()	Returns any available element
+
+Lambda Expression :-
+(parameters) -> expression
+	(a, b) -> a + b
+
+Method Reference =>
+A method reference is a shorthand notation for a lambda expression that calls an existing method.   
+numbers.forEach(System.out::println);
+
+
