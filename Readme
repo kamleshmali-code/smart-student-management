@@ -89,3 +89,68 @@ VALUES (
     NOW()
 );
 
+
+Product :
+
+USE ecommerce_store;
+
+INSERT INTO product (
+    created_at,
+    discount,
+    discount_price,
+    is_active,
+    product_category,
+    product_description,
+    product_image,
+    product_price,
+    product_stock,
+    product_title,
+    updated_at
+)
+VALUES
+(
+    NOW(), 10, 45000, b'1',
+    'Electronics',
+    'Powerful laptop suitable for programming, office work and study.',
+    'laptop.jpg',
+    50000, 10,
+    'HP Laptop',
+    NOW()
+),
+(
+    NOW(), 15, 25500, b'1',
+    'Electronics',
+    'Latest smartphone with excellent camera and battery performance.',
+    'smartphone.jpg',
+    30000, 15,
+    'Samsung Smartphone',
+    NOW()
+),
+(
+    NOW(), 20, 1600, b'1',
+    'Accessories',
+    'Wireless headphones with high-quality sound and comfortable design.',
+    'headphones.jpg',
+    2000, 25,
+    'Wireless Headphones',
+    NOW()
+),
+(
+    NOW(), 10, 900, b'1',
+    'Accessories',
+    'Wireless optical mouse suitable for laptops and desktop computers.',
+    'mouse.jpg',
+    1000, 30,
+    'Wireless Mouse',
+    NOW()
+),
+(
+    NOW(), 25, 1500, b'1',
+    'Electronics',
+    'Mechanical keyboard with comfortable keys for gaming and office use.',
+    'keyboard.jpg',
+    2000, 20,
+    'Mechanical Keyboard',
+    NOW()
+);
+
