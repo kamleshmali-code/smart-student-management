@@ -51,3 +51,41 @@ MySQL Spring Boot Ecommerce
 Ecommerce Project with Java and MySQL
 Java Ecommerce Repository
 Spring boot Ecommerce Repository
+
+
+
+INSERT INTO user (
+    account_status_non_locked,
+    accountfailed_attempt_count,
+    address,
+    city,
+    created_at,
+    email,
+    is_enable,
+    mobile,
+    name,
+    password,
+    pin_code,
+    profile_image,
+    role,
+    state,
+    updated_at
+)
+VALUES (
+    b'1',
+    0,
+    'Indore',
+    'Indore',
+    NOW(),
+    'admin@gmail.com',
+    b'1',
+    '9876543210',
+    'Admin',
+    '$2a$10$zDNkniIMo26SlWVKDixicO6RmgYpWmwAYXt8l4hIsakVaPl7qJLO6',
+    '452001',
+    'default.jpg',
+    'ROLE_ADMIN',
+    'Madhya Pradesh',
+    NOW()
+);
+
