@@ -1,0 +1,14 @@
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+       http://www.springframework.org/schema/beans
+       https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="address" class="com.vsom.spring.Address"/>
+
+    <bean id="student" class="com.vsom.spring.Student">
+        <property name="address" ref="address"/>
+    </bean>
+
+</beans>
